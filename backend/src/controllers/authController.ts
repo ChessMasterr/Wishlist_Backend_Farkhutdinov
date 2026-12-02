@@ -25,6 +25,14 @@ const registerUser = async (req: Request, res: Response) => {
         }
         res.status(201).json({...userData, token});
     } catch (error) {
+        if (
+            typeof error === "object" &&
+            error !== null &&
+            "code" in error &&
+            (error as { code?: number }).code === 11000
+        ) {
+            return res.status(400).json({ message: "Пользователь с таким email уже существует" });
+        }
         res.status(500).json({message: "Something went wrong"});
     }
  

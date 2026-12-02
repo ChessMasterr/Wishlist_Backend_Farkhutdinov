@@ -64,7 +64,12 @@ export const editWish = async (req: AuthRequest, res: Response): Promise<void> =
             return;   
         }
 
-        Object.assign(wish, updateData);
+        if (updateData.imageURL !== undefined) wish.imageURL = updateData.imageURL;
+        if (updateData.caption !== undefined) wish.caption = updateData.caption;
+        if (updateData.description !== undefined) wish.description = updateData.description;
+        if (updateData.wishURL !== undefined) wish.wishURL = updateData.wishURL;
+        if (updateData.price !== undefined) wish.price = updateData.price;
+
         await wish.save();  
         res.status(200).json(wish);
     } catch (error) {
